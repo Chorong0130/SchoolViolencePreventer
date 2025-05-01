@@ -25,13 +25,13 @@ public class ViolenceTypeActivity extends AppCompatActivity {
 
             int id = v.getId();
             if (id == R.id.btnVerbal) {
-                type = "verbal";
+                type = "verbal"; //ID 값이 verbal 인 경우
             } else if (id == R.id.btnCyber) {
-                type = "cyber";
+                type = "cyber"; //ID 값이 cyber 인 경우
             } else if (id == R.id.btnPhysical) {
-                type = "physical";
+                type = "physical"; //ID 값이 physical 인 경우
             } else if (id == R.id.btnBullying) {
-                type = "bullying";
+                type = "bullying"; //ID 값이 bullying 인 경우
             }
 
             Intent intent = new Intent(ViolenceTypeActivity.this, ScenarioActivity.class);

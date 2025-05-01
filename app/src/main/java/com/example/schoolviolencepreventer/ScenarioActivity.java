@@ -8,7 +8,7 @@ public class ScenarioActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_scenario);  // layout 파일도 곧 만들 거야
+        setContentView(R.layout.activity_scenario);
 
         String type = getIntent().getStringExtra("VIOLENCE_TYPE");
 
