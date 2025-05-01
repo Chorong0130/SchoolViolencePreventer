@@ -4,6 +4,6 @@
     <string name="cyber_violence">사이버폭력</string>
     <string name="physical_violence">신체폭력</string>
     <string name="bullying">따돌림</string>
-    <string name="choose_violence_type">처리할 학교폭력 유형을 선택하세요</string>
+    <string name="choose_violence_type">체험할 학교폭력 유형을 선택하세요</string>
     <string name="scenario_guide">여기에 시나리오 설명이 나올 거예요</string>
 </resources>

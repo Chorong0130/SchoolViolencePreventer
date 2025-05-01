@@ -10,6 +10,6 @@
         android:id="@+id/scenarioText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="여기에 시나리오 설명이 나올 거예요"
+        android:text="@string/scenario_guide"
         android:textSize="18sp" />
 </LinearLayout>
