@@ -6,33 +6,38 @@
     android:padding="24dp">
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
         android:text="@string/choose_violence_type"
         android:textSize="20sp"
-        android:layout_marginBottom="16dp" />
+        android:gravity="center"/>
 
     <Button
         android:id="@+id/btnVerbal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:text="@string/verbal_violence" />
 
     <Button
-        android:id="@+id/btnCyber"
+        android:id="@+id/btnExtortion"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:text="@string/extortion" />
 
     <Button
         android:id="@+id/btnPhysical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:text="@string/physical_violence" />
 
     <Button
         android:id="@+id/btnBullying"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:text="@string/bullying" />
 </LinearLayout>

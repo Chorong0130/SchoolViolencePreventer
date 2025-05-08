@@ -16,7 +16,7 @@ public class ViolenceTypeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_violence_type);
 
         btnVerbal = findViewById(R.id.btnVerbal);
-        btnCyber = findViewById(R.id.btnCyber);
+        btnCyber = findViewById(R.id.btnExtortion);
         btnPhysical = findViewById(R.id.btnPhysical);
         btnBullying = findViewById(R.id.btnBullying);
 
@@ -26,8 +26,8 @@ public class ViolenceTypeActivity extends AppCompatActivity {
             int id = v.getId();
             if (id == R.id.btnVerbal) {
                 type = "verbal"; //ID 값이 verbal 인 경우
-            } else if (id == R.id.btnCyber) {
-                type = "cyber"; //ID 값이 cyber 인 경우
+            } else if (id == R.id.btnExtortion) {
+                type = "extortion"; //ID 값이 extortion 인 경우
             } else if (id == R.id.btnPhysical) {
                 type = "physical"; //ID 값이 physical 인 경우
             } else if (id == R.id.btnBullying) {
