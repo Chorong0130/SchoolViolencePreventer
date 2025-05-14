@@ -1,15 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    tools:context=".ScenarioActivity"> <!-- Context를 추가하여 레이아웃 프리뷰에 도움 -->
 
+    <!-- 시나리오 텍스트를 표시하는 영역 -->
     <TextView
         android:id="@+id/scenarioText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/scenario_guide"
-        android:textSize="18sp" />
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:padding="24dp"
+        android:textSize="18sp"
+        android:gravity="center"
+        android:text="여기에 시나리오 내용이 표시됩니다."
+        tools:text="시나리오 내용 프리뷰" /> <!-- 프리뷰용 텍스트 -->
+    <!-- 패딩 약간 증가 --> <!-- 주석 위치 이동 -->
+
+
+    <!-- 사용자의 선택지를 위한 버튼 영역 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="24dp">
+        <!-- 패딩 약간 증가 --> <!-- 주석 위치 이동 -->
+
+        <!-- 첫 번째 선택지 버튼 -->
+        <Button
+            android:id="@+id/choice1Btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="선택지 1"
+            tools:text="선택지 1 프리뷰"/> <!-- 프리뷰용 텍스트 -->
+
+        <!-- 두 번째 선택지 버튼 -->
+        <Button
+            android:id="@+id/choice2Btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="선택지 2"
+            tools:text="선택지 2 프리뷰"/> <!-- 프리뷰용 텍스트 -->
+        <!-- 위쪽 마진 약간 증가 --> <!-- 주석 위치 이동 -->
+
+        <Button
+            android:id="@+id/choice3Btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="선택지 3"
+            tools:text="선택지 3 프리뷰"/>
+
+    </LinearLayout>
 </LinearLayout>
