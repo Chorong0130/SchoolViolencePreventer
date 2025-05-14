@@ -10,10 +10,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SchoolViolencePreventer">
 
-        <activity android:name=".ScenarioActivity" />
+        <activity android:name=".ui.ScenarioActivity" />
 
         <activity
-            android:name=".ViolenceTypeActivity"
+            android:name=".ui.ViolenceTypeActivity"
 
             android:exported="true">
 

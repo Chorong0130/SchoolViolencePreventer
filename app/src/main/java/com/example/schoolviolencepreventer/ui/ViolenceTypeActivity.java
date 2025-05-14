@@ -1,10 +1,13 @@
-package com.example.schoolviolencepreventer;
+//ViolenceTypeActivity.java
+package com.example.schoolviolencepreventer.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.schoolviolencepreventer.R;
 
 public class ViolenceTypeActivity extends AppCompatActivity {
 

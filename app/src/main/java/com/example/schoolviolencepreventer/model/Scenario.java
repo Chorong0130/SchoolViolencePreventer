@@ -1,5 +1,5 @@
-package com.example.schoolviolencepreventer;
-
+//Scenario.java
+package com.example.schoolviolencepreventer.model;
 public class Scenario {
     public String text;
     public String choice1Text;
