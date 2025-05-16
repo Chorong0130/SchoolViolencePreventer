@@ -4,7 +4,9 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+
 import androidx.appcompat.app.AppCompatActivity;
+
 import com.example.schoolviolencepreventer.R;
 import com.example.schoolviolencepreventer.model.Scenario;
 import com.example.schoolviolencepreventer.model.ScenarioManager;
@@ -34,16 +36,16 @@ public class ScenarioActivity extends AppCompatActivity {
     }
 
     private void setListeners() {
-        choice1Btn.setOnClickListener(v -> handleChoice(1));
-        choice2Btn.setOnClickListener(v -> handleChoice(2));
-        choice3Btn.setOnClickListener(v -> handleChoice(3));
+        choice1Btn.setOnClickListener(v -> handleChoice(0));
+        choice2Btn.setOnClickListener(v -> handleChoice(1));
+        choice3Btn.setOnClickListener(v -> handleChoice(2));
     }
 
-    private void handleChoice(int choice) {
+    private void handleChoice(int index) {
         if (choice1Btn.getText().equals("처음으로 돌아가기")) {
             scenarioManager.reset();
         } else {
-            scenarioManager.moveToNext(choice);
+            scenarioManager.moveToNext(index);
         }
         updateUI();
     }
@@ -57,11 +59,12 @@ public class ScenarioActivity extends AppCompatActivity {
             choice3Btn.setVisibility(View.GONE);
         } else {
             Scenario scenario = scenarioManager.getCurrentScenario();
-            scenarioText.setText(scenario.text);
+            scenarioText.setText(scenario.getText());
 
-            setButton(choice1Btn, scenario.choice1Text);
-            setButton(choice2Btn, scenario.choice2Text);
-            setButton(choice3Btn, scenario.choice3Text);
+            int size = scenario.getChoices().size();
+            setButton(choice1Btn, size > 0 ? scenario.getChoices().get(0).getText() : null);
+            setButton(choice2Btn, size > 1 ? scenario.getChoices().get(1).getText() : null);
+            setButton(choice3Btn, size > 2 ? scenario.getChoices().get(2).getText() : null);
         }
     }
 

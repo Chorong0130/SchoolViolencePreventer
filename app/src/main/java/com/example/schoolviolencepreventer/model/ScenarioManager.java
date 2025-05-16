@@ -22,16 +22,12 @@ public class ScenarioManager {
 
     public void moveToNext(int choiceIndex) {
         Scenario current = getCurrentScenario();
-        if (current == null) {
+        if (current == null || current.getChoices() == null || choiceIndex < 0 || choiceIndex >= current.getChoices().size()) {
             currentKey = END_KEY;
             return;
         }
 
-        String nextKey = null;
-        if (choiceIndex == 1) nextKey = current.next1Key;
-        else if (choiceIndex == 2) nextKey = current.next2Key;
-        else if (choiceIndex == 3) nextKey = current.next3Key;
-
+        String nextKey = current.getChoices().get(choiceIndex).getNextId();
         currentKey = (nextKey != null && !nextKey.isEmpty()) ? nextKey : END_KEY;
     }
 
