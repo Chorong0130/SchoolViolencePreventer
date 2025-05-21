@@ -284,7 +284,6 @@ public class ScenarioMapProvider {
                 // default 처리: 빈 맵 반환
                 break;
         }
-
         return map;
     }
 }
