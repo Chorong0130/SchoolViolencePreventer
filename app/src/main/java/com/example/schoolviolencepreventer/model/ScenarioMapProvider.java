@@ -273,7 +273,104 @@ public class ScenarioMapProvider {
                 break;
 
             case "physical":
-                // 신체폭력 시나리오 추가 예정
+                map.put("start", new Scenario(
+                        "쉬는 시간, 복도에서 한 친구가 일부러 세게 부딪힌 것 같다. 웃으며 그냥 지나친다.",
+                        Arrays.asList(
+                                new Choice("아무렇지 않은 척 교실로 간다", "2A"),
+                                new Choice("체육 선생님께 조용히 말한다", "2B"),
+                                new Choice("단짝 친구에게 이야기한다", "2C")
+                        )
+                ));
+
+                // A 루트: 그냥 넘김
+                map.put("2A", new Scenario(
+                        "탈의실에서 발길질을 당함",
+                        Arrays.asList(
+                                new Choice("참으며 자리를 피함", "3A1"),
+                                new Choice("일부러 친구들 앞에서 웃으며 넘김", "3A2"),
+                                new Choice("체육 선생님에게 일부러 들리게 얘기함", "3A3")
+                        )
+                ));
+                map.put("3A1", new Scenario(
+                        "다음 날, 교과서가 찢겨 있음",
+                        Arrays.asList(
+                                new Choice("그냥 새 교과서를 요청함", "4A1-1"),
+                                new Choice("누가 그랬는지 묻고 다님", "4A1-2"),
+                                new Choice("찢긴 걸 찍어서 저장함", "4A1-3")
+                        )
+                ));
+                map.put("4A1-1", new Scenario(
+                        "쉬는 시간 복도에서 다시 밀침을 당함",
+                        Arrays.asList(
+                                new Choice("교실로 그냥 복귀함", "5A1-1-1"),
+                                new Choice("CCTV 위치를 기억함", "5A1-1-2")
+                        )
+                ));
+                map.put("5A1-1-1", new Scenario(
+                        "단톡방에 자신을 조롱하는 짤이 올라옴",
+                        Arrays.asList(
+                                new Choice("무시하고 넘김", "엔딩A"),
+                                new Choice("조용히 저장해둠", "엔딩B")
+                        )
+                ));
+                map.put("5A1-1-2", new Scenario(
+                        "그날도 맞았으나, 복도 CCTV가 찍었을 듯",
+                        Arrays.asList(
+                                new Choice("담임에게 알릴까 고민하다 말음", "엔딩C"),
+                                new Choice("CCTV 위치 사진 찍어둠", "엔딩C")
+                        )
+                ));
+                // B 루트: 선생님께 말함
+                map.put("2B", new Scenario(
+                        "'조심해라'만 듣고 끝",
+                        Arrays.asList(
+                                new Choice("실망하며 증거라도 모으기로 함", "3B1"),
+                                new Choice("그냥 더 이상 얘기 안 함", "3B2"),
+                                new Choice("선생님 반응을 친구에게 말함", "3B3")
+                        )
+                ));
+                map.put("3B1", new Scenario(
+                        "교과서가 찢긴 걸 사진 찍음",
+                        Arrays.asList(
+                                new Choice("단톡방에서도 짤 캡처 시작", "4B1-1")
+                        )
+                ));
+                map.put("4B1-1", new Scenario(
+                        "사진 폴더에 모아두며 기록 정리함",
+                        Arrays.asList(
+                                new Choice("나중에 알릴 생각으로 백업함", "엔딩E"),
+                                new Choice("그냥 지워버림", "엔딩F")
+                        )
+                ));
+
+                // C 루트: 친구에게 말함
+                map.put("2C", new Scenario(
+                        "친구가 '에이~ 그냥 장난이겠지'라고 넘김",
+                        Arrays.asList(
+                                new Choice("친구에게 다시 물어봄", "3C1"),
+                                new Choice("그 말을 믿기로 함", "3C2"),
+                                new Choice("친구 반응만 관찰함", "3C3")
+                        )
+                ));
+                map.put("3C2", new Scenario(
+                        "복도에서 또 맞음. 친구는 멀찍이 보고 있음",
+                        Arrays.asList(
+                                new Choice("친구에게 다가감", "4C2-1"),
+                                new Choice("조용히 자리를 피함", "4C2-2")
+                        )
+                ));
+                map.put("4C2-1", new Scenario(
+                        "친구가 못 본 척 외면함",
+                        Arrays.asList(
+                                new Choice("집에 가버림", "엔딩G"),
+                                new Choice("그 친구와 멀어짐", "엔딩H")
+                        )
+                ));
+
+                // 엔딩 정리
+                map.put("엔딩A", new Scenario("아무도 개입하지 않음. 괴롭힘 지속", Collections.emptyList()));
+                map.put("엔딩B", new Scenario("증거만 남김. 변화는 없음", Collections.emptyList()));
+                map.put("엔딩C", new Scenario("증거 모음 완료. 그러나 그대로 방치", Collections.emptyList()));
                 break;
 
             case "bullying":
