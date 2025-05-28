@@ -42,7 +42,6 @@ public class ViolenceTypeActivity extends AppCompatActivity {
             startActivity(intent);
         };
 
-
         btnVerbal.setOnClickListener(listener);
         btnCyber.setOnClickListener(listener);
         btnPhysical.setOnClickListener(listener);

@@ -10,7 +10,6 @@ public class Scenario {
         this.text = text;
         this.choices = choices;
     }
-
     public String getText() { return text; }
     public List<Choice> getChoices() { return choices; }
 
