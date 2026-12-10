@@ -31,6 +31,7 @@
 ## 🔀 화면 흐름
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 360}} }%%
 flowchart TD
     A["ViolenceTypeActivity<br/>체험할 유형 선택"] -->|"언어폭력 · 금품갈취 · 신체폭력"| B["ScenarioActivity<br/>시나리오 진행 화면"]
     A -.->|"따돌림"| X["선택 버튼 비활성<br/>시나리오 작성 예정"]
