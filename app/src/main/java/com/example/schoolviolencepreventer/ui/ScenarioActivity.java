@@ -51,21 +51,34 @@ public class ScenarioActivity extends AppCompatActivity {
     }
 
     private void updateUI() {
-        if (scenarioManager.isEnd()) {
-            scenarioText.setText("시나리오가 종료되었습니다.\n처음으로 돌아가시겠습니까?");
-            choice1Btn.setText("처음으로 돌아가기");
-            choice1Btn.setVisibility(View.VISIBLE);
-            choice2Btn.setVisibility(View.GONE);
-            choice3Btn.setVisibility(View.GONE);
-        } else {
-            Scenario scenario = scenarioManager.getCurrentScenario();
-            scenarioText.setText(scenario.getText());
+        Scenario scenario = scenarioManager.isEnd() ? null : scenarioManager.getCurrentScenario();
 
-            int size = scenario.getChoices().size();
-            setButton(choice1Btn, size > 0 ? scenario.getChoices().get(0).getText() : null);
-            setButton(choice2Btn, size > 1 ? scenario.getChoices().get(1).getText() : null);
-            setButton(choice3Btn, size > 2 ? scenario.getChoices().get(2).getText() : null);
+        // 시나리오가 끝났거나 아직 준비되지 않은 유형이면 안내 문구만 보여 준다 (NPE 방지)
+        if (scenario == null) {
+            scenarioText.setText("시나리오가 종료되었습니다.\n처음으로 돌아가시겠습니까?");
+            showRestartButton();
+            return;
         }
+
+        scenarioText.setText(scenario.getText());
+
+        int size = scenario.getChoices() == null ? 0 : scenario.getChoices().size();
+        if (size == 0) {
+            // 엔딩 장면: 더 고를 선택지가 없으므로 처음으로 돌아가기만 남긴다
+            showRestartButton();
+            return;
+        }
+
+        setButton(choice1Btn, size > 0 ? scenario.getChoices().get(0).getText() : null);
+        setButton(choice2Btn, size > 1 ? scenario.getChoices().get(1).getText() : null);
+        setButton(choice3Btn, size > 2 ? scenario.getChoices().get(2).getText() : null);
+    }
+
+    private void showRestartButton() {
+        choice1Btn.setText("처음으로 돌아가기");
+        choice1Btn.setVisibility(View.VISIBLE);
+        choice2Btn.setVisibility(View.GONE);
+        choice3Btn.setVisibility(View.GONE);
     }
 
     private void setButton(Button button, String text) {

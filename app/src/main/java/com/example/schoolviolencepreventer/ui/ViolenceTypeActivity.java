@@ -45,6 +45,10 @@ public class ViolenceTypeActivity extends AppCompatActivity {
         btnVerbal.setOnClickListener(listener);
         btnCyber.setOnClickListener(listener);
         btnPhysical.setOnClickListener(listener);
-        btnBullying.setOnClickListener(listener);
+
+        // 따돌림은 시나리오를 작성하기 전까지 선택할 수 없게 둔다
+        btnBullying.setEnabled(false);
+        btnBullying.setAlpha(0.4f);
+        btnBullying.setText(R.string.bullying_coming_soon);
     }
 }
