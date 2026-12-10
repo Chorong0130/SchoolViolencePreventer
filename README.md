@@ -33,16 +33,16 @@
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 360}} }%%
 flowchart TD
-    A["ViolenceTypeActivity<br/>체험할 유형 선택"] -->|"언어폭력 · 금품갈취 · 신체폭력"| B["ScenarioActivity<br/>시나리오 진행 화면"]
-    A -.->|"따돌림"| X["선택 버튼 비활성<br/>시나리오 작성 예정"]
-    B --> C["ScenarioManager<br/>currentKey = start"]
-    C --> D["ScenarioMapProvider<br/>Map&lt;String, Scenario&gt;"]
-    D --> E["Scenario<br/>본문 + 선택지 2~3개"]
-    E -->|"선택지 탭"| F{"nextId 가 맵에 있나?"}
-    F -->|"있음"| C
-    F -->|"비어 있음 / 없음"| G["end — 안내 문구로 종료"]
+    A["유형 선택<br/>ViolenceTypeActivity"] --> B["시나리오 진행<br/>ScenarioActivity"]
+    A -.->|"따돌림"| X["버튼 비활성"]
+    B --> C["ScenarioManager<br/>시작 키 = start"]
+    C --> D["ScenarioMapProvider<br/>키 → 장면 맵"]
+    D --> E["현재 장면<br/>본문 + 선택지 2~3개"]
+    E -->|"선택지 탭"| F{"다음 키가<br/>맵에 있나?"}
+    F -->|"있음"| D
+    F -->|"없음"| G["end<br/>안내 문구로 종료"]
     E -->|"엔딩 장면"| H["결말 문장 표시"]
-    H -->|"처음으로 돌아가기"| C
+    H -->|"처음으로"| C
 ```
 
 ## 📊 구현 상태
